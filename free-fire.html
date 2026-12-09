@@ -7,7 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script src="images.js"></script>
+<script src="images.js" defer></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#070b18">
+<meta property="og:image" content="logo.jpg">
+
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 </head>
 <body>
 
@@ -43,7 +52,7 @@
 
 <section class="hero-mini">
   <img id="heroIcon" alt="Free Fire" style="width:110px;height:110px;object-fit:cover;border-radius:24px;margin:0 auto 16px;display:block;">
-  <script>document.getElementById('heroIcon').src = typeof IMG_FREEFIRE!=='undefined' ? IMG_FREEFIRE : '';</script>
+  <script>window.addEventListener('DOMContentLoaded', function(){ document.getElementById('heroIcon').src = typeof IMG_FREEFIRE!=='undefined' ? IMG_FREEFIRE : ''; });</script>
   <h1>Free Fire Top Up</h1>
   <p>Account info එක දාලා package එකක් තෝරන්න — seconds ගාණකින් diamonds ඔබේ account එකට.</p>
 </section>
@@ -76,24 +85,21 @@
     <div class="cat-tabs" id="catTabs"></div>
     <div id="pkgContainer"></div>
 
-    <div class="step-label" style="margin-top:26px;"><div class="step-num">4</div><h3>PAYMENT — WALLET BALANCE</h3></div>
-    <div class="wallet-balance-block" id="walletBalanceBlock" style="display:block;">
-      <div class="wb-row">
-        <div><div class="wb-title">ඔබේ Wallet Balance</div><div class="amt" id="walletBalanceDisplay">Rs. 0.00</div></div>
-        <a href="wallet.html" class="btn btn-ghost btn-sm">＋ Recharge</a>
-      </div>
-      <div class="wb-short" id="walletShortHint" style="display:none;"></div>
-      <div class="wb-note">Order එක Wallet Balance එකෙන් පමණක් pay කළ හැක. Confirm කළාම amount එක deduct වී, Admin Approve කරනකම් Processing එකේ පවතී.</div>
-    </div>
+    <div class="cart-hint">🛒 Package එකේ <b>＋</b> ඔබලා quantity තෝරන්න → පහළ <b>MY CART</b> button එකෙන් <b>Secure Checkout</b> කරන්න (Wallet හෝ Sakindu Coins).</div>
+    <div id="legacyPay" style="display:none;"><div class="step-label" style="margin-top:26px;"><div class="step-num">4</div><h3>PAYMENT WALLET</h3></div>
+    <div class="pay-wallets" id="payWallets"></div>
+    <div class="wb-short" id="walletShortHint" style="display:none;margin-top:10px;"></div>
+    <div class="wb-note">Order එක Wallet එකෙන් පමණක් pay කළ හැක.</div>
 
+    <div class="qty-row" id="qtyRow"></div>
     <div class="order-total">
       <div>Total Amount</div>
       <div class="amount" id="totalAmount">Rs. 0</div>
     </div>
     <div class="fee-line" id="feeLine" style="display:none;"></div>
 
-    <button class="btn btn-primary btn-block" id="placeOrderBtn" style="margin-top:20px;" onclick="placeOrder()">Wallet එකෙන් Pay කරලා Order කරන්න</button>
-    <div id="orderMsg" class="verify-status" style="text-align:center;margin-top:10px;"></div>
+    <button class="btn btn-primary btn-block" id="placeOrderBtn" style="margin-top:20px;" onclick="placeOrder()">Pay &amp; Order</button>
+    <div id="orderMsg" class="verify-status" style="text-align:center;margin-top:10px;"></div></div>
   </div>
 </section>
 
@@ -171,12 +177,12 @@ window.addEventListener('DOMContentLoaded', function initRegion(){
 });
 </script>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<script src="firebase-init.js"></script>
-<script src="db.js"></script>
-<script src="player-info.js"></script>
-<script src="app.js"></script>
-<script>setTimeout(onFFRegionChange, 300);</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js" defer></script>
+<script src="firebase-init.js" defer></script>
+<script src="db.js" defer></script>
+<script src="player-info.js" defer></script>
+<script src="app.js" defer></script>
+<script>window.addEventListener('DOMContentLoaded', function(){ setTimeout(onFFRegionChange, 300); });</script>
 </body>
 </html>
